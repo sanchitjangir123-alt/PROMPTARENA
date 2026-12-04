@@ -607,3 +607,169 @@
   .studio-settings-grid { gap: 10px; }
   .studio-footer { font-size: 8px; }
 }
+
+/* PROMPTARENA — ARCTIC GRAPHITE CREATOR STUDIO PASS */
+.studio-page {
+  --studio-accent: #69B7FF;
+  --studio-cyan: #55E0D0;
+  --studio-accent-soft: rgba(105, 183, 255, .1);
+  --studio-accent-border: rgba(105, 183, 255, .28);
+  --studio-panel: #151E30;
+  --studio-panel-deep: #101827;
+  --studio-text: #F1F5FC;
+  --studio-muted: #96A5BA;
+  color: var(--studio-text);
+}
+
+.studio-page .studio-eyebrow,
+.studio-page .studio-overline,
+.studio-page .studio-heading h1 span {
+  color: var(--studio-accent);
+}
+
+.studio-page .studio-eyebrow-dot {
+  background: var(--studio-accent);
+  box-shadow: 0 0 12px rgba(105, 183, 255, .55);
+}
+
+.studio-page .studio-heading > div:first-child > p,
+.studio-page .studio-step-count,
+.studio-page .studio-mode-description {
+  color: var(--studio-muted);
+}
+
+.studio-page .studio-demo-indicator {
+  color: #B9D7F4;
+  border-color: rgba(85, 224, 208, .2);
+  background: rgba(85, 224, 208, .045);
+}
+
+.studio-page .studio-demo-indicator span {
+  background: var(--studio-cyan);
+  box-shadow: 0 0 10px rgba(85, 224, 208, .5);
+}
+
+.studio-page .studio-clear-button,
+.studio-page .studio-copy-button {
+  color: #B8C8DA;
+  border-color: rgba(150, 180, 215, .18);
+  background: rgba(255, 255, 255, .025);
+}
+
+.studio-page .studio-clear-button:hover,
+.studio-page .studio-copy-button:hover {
+  color: var(--studio-text);
+  border-color: var(--studio-accent-border);
+  background: var(--studio-accent-soft);
+}
+
+.studio-page .studio-mode-card {
+  border-color: rgba(150, 180, 215, .13);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+}
+
+.studio-page .studio-mode-card:hover {
+  border-color: var(--studio-accent-border);
+  background: rgba(105, 183, 255, .045);
+}
+
+.studio-page .studio-mode-card.selected {
+  border-color: rgba(105, 183, 255, .48);
+  background: linear-gradient(145deg, rgba(105, 183, 255, .13), rgba(85, 224, 208, .035));
+  box-shadow: inset 0 0 0 1px rgba(105, 183, 255, .07);
+}
+
+.studio-page .studio-mode-icon,
+.studio-page .studio-panel-icon {
+  color: var(--studio-accent);
+  border-color: var(--studio-accent-border);
+  background: var(--studio-accent-soft);
+}
+
+.studio-page .studio-mode-name,
+.studio-page .studio-section-heading h2,
+.studio-page .studio-panel-heading h2,
+.studio-page .studio-output-header h2 {
+  color: var(--studio-text);
+}
+
+.studio-page .studio-mode-selected {
+  color: #081321;
+  background: var(--studio-accent);
+}
+
+.studio-page .studio-composer,
+.studio-page .studio-output {
+  border-color: rgba(150, 180, 215, .14);
+  background: linear-gradient(155deg, #172338, #101827);
+}
+
+.studio-page .studio-field-label {
+  color: #B3C4D8;
+}
+
+.studio-page .studio-prompt-input {
+  color: var(--studio-text);
+  border-color: rgba(150, 180, 215, .17);
+  background: var(--studio-panel-deep);
+}
+
+.studio-page .studio-prompt-input:focus {
+  border-color: rgba(105, 183, 255, .58);
+}
+
+.studio-page .studio-prompt-input::placeholder {
+  color: #71839B;
+}
+
+.studio-page .studio-select-wrap select,
+.studio-page .studio-setting select {
+  color: var(--studio-text);
+  border-color: rgba(150, 180, 215, .17);
+  background-color: var(--studio-panel-deep);
+}
+
+.studio-page .studio-generate-button {
+  color: #081321;
+  border-color: rgba(105, 183, 255, .4);
+  background: linear-gradient(105deg, #69B7FF, #55E0D0);
+  box-shadow: 0 5px 20px rgba(70, 160, 220, .18);
+}
+
+.studio-page .studio-generate-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.studio-page .studio-generate-note,
+.studio-page .studio-output-meta,
+.studio-page .studio-footer {
+  color: var(--studio-muted);
+}
+
+.studio-page .studio-empty-state {
+  color: var(--studio-text);
+}
+
+.studio-page .studio-empty-art {
+  border-color: rgba(105, 183, 255, .15);
+  background: radial-gradient(circle, rgba(105, 183, 255, .09), transparent 68%);
+}
+
+.studio-page .studio-empty-orbit {
+  border-color: rgba(105, 183, 255, .3);
+}
+
+.studio-page .studio-empty-core {
+  border-color: rgba(85, 224, 208, .35);
+  background: radial-gradient(circle, rgba(85, 224, 208, .22), rgba(105, 183, 255, .08));
+  box-shadow: 0 0 30px rgba(85, 224, 208, .1);
+}
+
+.studio-page .studio-empty-star {
+  color: var(--studio-cyan);
+}
+
+.studio-page :is(input, textarea, select, button):focus-visible {
+  outline: 2px solid rgba(105, 183, 255, .7);
+  outline-offset: 3px;
+}

@@ -3,8 +3,8 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #f4f1fa;
-  background: #08070c;
+  color: #F1F5FC;
+  background: #0B1020;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,16 +12,33 @@
   font-optical-sizing: auto;
   font-weight: 400;
   font-size: 14px;
-  --bg: #08070c;
-  --surface: #100e17;
-  --surface-raised: #15121e;
-  --border: rgba(255,255,255,.09);
-  --text: #f4f1fa;
-  --muted: #8d879b;
-  --violet: #a78bfa;
-  --cyan: #68e0e9;
+  --bg: #0B1020;
+  --surface: #151E30;
+  --surface-raised: #1C2940;
+  --border: rgba(150, 180, 215, 0.14);
+  --text: #F1F5FC;
+  --muted: #96A5BA;
+  --violet: #69B7FF;
+  --cyan: #55E0D0;
+  --accent: #69B7FF;
   --mono: 'DM Mono', monospace;
   --heading: 'Space Grotesk', sans-serif;
+
+  /* PROMPTARENA — Arctic Graphite design system */
+  --bg-deep: #0B1020;
+  --surface-hover: #1C2940;
+  --surface-inset: #101827;
+  --accent-olive: #69B7FF;
+  --accent-brass: #55E0D0;
+  --accent-competition: #D65A38;
+  --text-primary: #F1F5FC;
+  --text-secondary: #B8C8DA;
+  --text-muted: #96A5BA;
+  --border-strong: rgba(150, 180, 215, 0.22);
+  --border-subtle: rgba(150, 180, 215, 0.09);
+  --reward: #C1A36A;
+  --danger: #D65A38;
+  --focus-ring: rgba(105, 183, 255, 0.45);
 }
 
 * {
@@ -57,8 +74,8 @@ button {
 }
 
 ::selection {
-  color: white;
-  background: #7546c9;
+  color: #0B1020;
+  background: #69B7FF;
 }
 
 #root {

@@ -6,7 +6,13 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores([
+    'dist',
+    '**/.*-backup-*/',
+    '**/.*-backup-*/**',
+    '**/*.before-*',
+    '**/*.backup',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -17,6 +23,14 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
+    },
+  },
+  {
+    // Three.js animation intentionally mutates refs, geometries and typed arrays.
+    // Keep the immutability rule enabled everywhere else.
+    files: ['src/visual/core/InfiniteCore.tsx'],
+    rules: {
+      'react-hooks/immutability': 'off',
     },
   },
 ])

@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom'
+
 import {
   ArrowDown,
   ArrowRight,
@@ -29,6 +31,7 @@ const features = [
     title: 'Enter the Arena',
     description: 'Put leading AI models head-to-head. One prompt, multiple perspectives. You decide who wins.',
     tag: 'MULTI-MODEL BATTLES',
+    path: '/arena',
   },
   {
     number: '02',
@@ -36,6 +39,7 @@ const features = [
     title: 'Explore the Universe',
     description: 'Discover models, compare their strengths and find the right intelligence for every challenge.',
     tag: 'MODEL DISCOVERY',
+    path: '/models',
   },
   {
     number: '03',
@@ -43,6 +47,7 @@ const features = [
     title: 'Create without limits',
     description: 'Turn rough ideas into polished creations with a workspace built for experimentation.',
     tag: 'CREATOR STUDIO',
+    path: '/studio',
   },
 ]
 
@@ -57,20 +62,20 @@ function App() {
       </div>
 
       <header className="navbar">
-        <a className="brand" href="#" aria-label="PromptArena home">
+        <Link className="brand" to="/" aria-label="PromptArena home">
           <span className="brand-mark"><Command size={19} strokeWidth={2.3} /></span>
           <span>PROMPT<span className="brand-light">ARENA</span></span>
-        </a>
+        </Link>
 
         <nav className="nav-links">
-          <a href="#arena">The Arena</a>
-          <a href="#universe">Explore models</a>
-          <a href="#studio">Creator Studio</a>
+          <Link to="/arena">The Arena</Link>
+          <Link to="/models">Explore models</Link>
+          <Link to="/studio">Creator Studio</Link>
         </nav>
 
         <div className="nav-actions">
-          <a className="nav-login" href="#arena">Log in</a>
-          <a className="button button-nav" href="#arena">Enter the Arena <ArrowUpRight size={15} /></a>
+          <Link className="nav-login" to="/profile">Log in</Link>
+          <Link className="button button-nav" to="/arena">Enter the Arena <ArrowUpRight size={15} /></Link>
         </div>
         <button className="mobile-menu" aria-label="Open navigation"><Menu size={22} /></button>
       </header>
@@ -95,12 +100,12 @@ function App() {
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#arena-preview">
+            <Link className="button button-primary" to="/arena">
               Enter the Arena <ArrowUpRight size={17} />
-            </a>
-            <a className="button button-secondary" href="#universe">
+            </Link>
+            <Link className="button button-secondary" to="/models">
               Explore the universe <ArrowDown size={15} />
-            </a>
+            </Link>
           </div>
 
           <div className="hero-proof">
@@ -217,9 +222,9 @@ function App() {
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
                 </div>
-                <a href="#arena" className="feature-link" aria-label={`Explore ${feature.title}`}>
+                <Link to={feature.path} className="feature-link" aria-label={`Explore ${feature.title}`}>
                   <ArrowUpRight size={18} />
-                </a>
+                </Link>
               </article>
             )
           })}
@@ -230,17 +235,17 @@ function App() {
         <div className="closing-glow" />
         <span className="closing-kicker"><span /> THE GAME IS YOURS TO CHANGE</span>
         <h2>Your next idea<br />deserves an <span>arena.</span></h2>
-        <a className="button button-primary" href="#arena">
+        <Link className="button button-primary" to="/arena">
           Discover PROMPTARENA <ArrowUpRight size={17} />
-        </a>
+        </Link>
         <p>Think. Experiment. Challenge everything.</p>
       </section>
 
       <footer className="footer">
-        <a className="brand footer-brand" href="#">
+        <Link className="brand footer-brand" to="/">
           <span className="brand-mark"><Command size={17} /></span>
           <span>PROMPT<span className="brand-light">ARENA</span></span>
-        </a>
+        </Link>
         <span className="footer-copy">A new playground for artificial intelligence.</span>
         <span className="footer-year">© 2026 PROMPTARENA</span>
       </footer>

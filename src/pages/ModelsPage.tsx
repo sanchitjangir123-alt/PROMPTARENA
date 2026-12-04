@@ -195,16 +195,20 @@ function ModelsPage() {
         </div>
 
         <div className="models-feature-art" aria-hidden="true">
-          <div className="universe-orbit orbit-one" />
-          <div className="universe-orbit orbit-two" />
-          <div className="universe-orbit orbit-three" />
-          <div className="universe-core">
-            <BrainCircuit size={35} />
+          <div className="feature-art-index">
+            <span>INTELLIGENCE</span>
+            <strong>06</strong>
+            <span>MODEL FAMILIES</span>
           </div>
-          <span className="universe-node node-one">G</span>
-          <span className="universe-node node-two">C</span>
-          <span className="universe-node node-three">M</span>
-          <span className="universe-node node-four">✦</span>
+          <div className="feature-art-axis" />
+          <div className="feature-art-ring feature-art-ring-one" />
+          <div className="feature-art-ring feature-art-ring-two" />
+          <div className="feature-art-core">
+            <BrainCircuit size={31} strokeWidth={1.35} />
+          </div>
+          <div className="feature-art-marker marker-one">01 <span>REASON</span></div>
+          <div className="feature-art-marker marker-two">02 <span>CREATE</span></div>
+          <div className="feature-art-marker marker-three">03 <span>BUILD</span></div>
         </div>
       </section>
 

@@ -935,3 +935,374 @@
     height: 150px;
   }
 }
+
+/* ── Saved AI generation history ── */
+
+.profile-battle-entry {
+  border-bottom: 1px solid rgba(255,255,255,.055);
+}
+
+.profile-battle-entry:last-child {
+  border-bottom: 0;
+}
+
+.profile-generation-button {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.profile-generation-button:hover {
+  background: rgba(167,139,250,.045);
+}
+
+.profile-generation-button:focus-visible {
+  outline: 1px solid rgba(167,139,250,.65);
+  outline-offset: -2px;
+}
+
+.profile-generation-button .profile-battle-info strong {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.profile-generation-chevron {
+  color: #898397;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.profile-generation-chevron.expanded {
+  color: #c5a8ff;
+  transform: rotate(90deg);
+}
+
+.profile-generation-detail {
+  padding: 5px 20px 20px 58px;
+  background: rgba(8,8,15,.35);
+  animation: profile-generation-reveal 180ms ease both;
+}
+
+.profile-generation-detail .profile-overline {
+  display: block;
+  margin: 12px 0 7px;
+  color: #a995d2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.profile-generation-detail p {
+  margin: 0;
+  color: #c9c3d5;
+  font-size: 12px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.profile-generation-detail .profile-generation-response {
+  padding: 13px 15px;
+  color: #ded8eb;
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.065);
+  border-radius: 8px;
+}
+
+.profile-history-empty {
+  min-height: 205px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  text-align: center;
+}
+
+.profile-history-empty > svg {
+  color: #b49ae8;
+  filter: drop-shadow(0 0 15px rgba(167,139,250,.25));
+}
+
+.profile-history-empty strong {
+  color: #e8e1f3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-history-empty span {
+  max-width: 340px;
+  color: #898397;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.profile-history-empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  padding: 9px 13px;
+  color: #e7ddff;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(139,92,246,.12);
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.profile-history-empty button:hover {
+  background: rgba(139,92,246,.2);
+  border-color: rgba(167,139,250,.45);
+}
+
+@keyframes profile-generation-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-generation-button {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .profile-generation-detail {
+    padding: 5px 13px 16px 53px;
+  }
+
+  .profile-generation-detail p {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-generation-detail {
+    animation: none;
+  }
+
+  .profile-generation-chevron,
+  .profile-generation-button,
+  .profile-history-empty button {
+    transition: none;
+  }
+}
+
+/* PROMPTARENA — ARCTIC GRAPHITE PLAYER PROFILE PASS */
+.profile-page {
+  --profile-accent: #69B7FF;
+  --profile-cyan: #55E0D0;
+  --profile-soft: rgba(105, 183, 255, .1);
+  --profile-border: rgba(105, 183, 255, .27);
+  --profile-panel: #151E30;
+  --profile-panel-deep: #101827;
+  --profile-text: #F1F5FC;
+  --profile-muted: #96A5BA;
+  color: var(--profile-text);
+}
+
+.profile-page .profile-eyebrow,
+.profile-page .profile-overline,
+.profile-page .profile-heading h1 span,
+.profile-page .profile-rank-label {
+  color: var(--profile-accent);
+}
+
+.profile-page .profile-eyebrow > span {
+  background: var(--profile-accent);
+  box-shadow: 0 0 10px rgba(105, 183, 255, .5);
+}
+
+.profile-page .profile-heading p,
+.profile-page .profile-heading-tag,
+.profile-page .profile-handle,
+.profile-page .profile-level-top span,
+.profile-page .profile-level-next {
+  color: var(--profile-muted);
+}
+
+.profile-page .profile-hero {
+  border-color: rgba(105, 183, 255, .22);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(105, 183, 255, .12), transparent 48%),
+    radial-gradient(ellipse at 90% 100%, rgba(85, 224, 208, .065), transparent 45%),
+    linear-gradient(135deg, #17243A, #101827);
+}
+
+.profile-page .profile-avatar {
+  border-color: rgba(105, 183, 255, .58);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(85, 224, 208, .2), transparent 55%),
+    linear-gradient(145deg, #243B59, #142238);
+}
+
+.profile-page .profile-avatar-status {
+  border-color: #151E30;
+}
+
+.profile-page .profile-name-row h2 {
+  color: var(--profile-text);
+}
+
+.profile-page .profile-edit-button,
+.profile-page .profile-name-edit button {
+  color: #B8C8DA;
+  border-color: rgba(150, 180, 215, .18);
+  background: rgba(255, 255, 255, .035);
+}
+
+.profile-page .profile-edit-button:hover,
+.profile-page .profile-name-edit button:hover {
+  color: var(--profile-text);
+  border-color: var(--profile-border);
+  background: var(--profile-soft);
+}
+
+.profile-page .profile-name-edit input {
+  color: var(--profile-text);
+  border-color: var(--profile-border);
+  background: var(--profile-panel-deep);
+}
+
+.profile-page .profile-badges span {
+  color: #C5D3E3;
+  border-color: rgba(150, 180, 215, .15);
+  background: rgba(255, 255, 255, .035);
+}
+
+.profile-page .profile-level {
+  border-color: rgba(150, 180, 215, .14);
+  background: rgba(9, 17, 29, .42);
+}
+
+.profile-page .profile-level-top strong,
+.profile-page .profile-hero-footer > strong {
+  color: var(--profile-accent);
+}
+
+.profile-page .profile-level-track {
+  background: rgba(150, 180, 215, .15);
+}
+
+.profile-page .profile-level-track span {
+  background: linear-gradient(90deg, #438FE0, #69B7FF, #55E0D0);
+}
+
+.profile-page .profile-hero-footer {
+  background: rgba(5, 12, 22, .28);
+}
+
+.profile-page .profile-hero-footer > span:first-child,
+.profile-page .profile-hero-footer-note {
+  color: var(--profile-muted);
+}
+
+.profile-page .profile-stat-card {
+  border-color: rgba(150, 180, 215, .14);
+  background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+}
+
+.profile-page .profile-stat-card:hover {
+  border-color: var(--profile-border);
+}
+
+.profile-page .profile-stat-icon.violet {
+  color: var(--profile-accent);
+  background: rgba(105, 183, 255, .12);
+}
+
+.profile-page .profile-stat-icon.cyan {
+  color: var(--profile-cyan);
+  background: rgba(85, 224, 208, .11);
+}
+
+.profile-page .profile-stat-icon.magenta {
+  color: #A9B9D4;
+  background: rgba(140, 165, 200, .12);
+}
+
+.profile-page .profile-stat-icon.amber {
+  color: #E9C27E;
+  background: rgba(234, 179, 8, .1);
+}
+
+.profile-page .profile-stat-label {
+  color: var(--profile-muted);
+}
+
+.profile-page .profile-tabs button[aria-selected="true"],
+.profile-page .profile-tabs button.active {
+  color: var(--profile-accent);
+  border-color: var(--profile-border);
+}
+
+.profile-page .profile-section,
+.profile-page .profile-activity-section,
+.profile-page .profile-battle-row,
+.profile-page .profile-creation-card {
+  border-color: rgba(150, 180, 215, .14);
+}
+
+.profile-page .profile-battle-row,
+.profile-page .profile-creation-card {
+  background: var(--profile-panel);
+}
+
+.profile-page .profile-text-link {
+  color: var(--profile-accent);
+}
+
+.profile-page .profile-footnote {
+  color: var(--profile-muted);
+}
+
+.profile-page :is(input, button):focus-visible {
+  outline: 2px solid rgba(105, 183, 255, .7);
+  outline-offset: 3px;
+}
+
+
+.profile-generation-error {
+  margin-top: 2px !important;
+  padding: 11px 13px;
+  color: #ffaaa7 !important;
+  background: rgba(255, 75, 75, .07);
+  border: 1px solid rgba(255, 100, 100, .16);
+  border-radius: 8px;
+}
+
+.profile-generation-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.profile-generation-metrics span {
+  padding: 7px 10px;
+  color: #b9c9dc;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+}

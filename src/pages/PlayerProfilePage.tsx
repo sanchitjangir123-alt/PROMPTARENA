@@ -1,77 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
-  Award,
-  Bookmark,
+  Target,
   Check,
+  Bookmark,
   ChevronRight,
   Clock3,
-  Crown,
-  Flame,
   Pencil,
   Shield,
   Sparkles,
-  Star,
   Swords,
-  Target,
-  Trophy,
-  TrendingUp,
-  Zap,
 } from 'lucide-react'
+import { getBattleHistory, type BattleRecord } from '../lib/battleHistory'
 import './PlayerProfilePage.css'
 
 type ProfileTab = 'Overview' | 'Battle history' | 'Saved creations'
-
-const achievements = [
-  {
-    name: 'First Contact',
-    detail: 'Complete your first AI battle',
-    icon: Zap,
-    progress: 'UNLOCKED',
-    unlocked: true,
-  },
-  {
-    name: 'Sharp Mind',
-    detail: 'Win 10 arena battles',
-    icon: Target,
-    progress: '7 / 10',
-    unlocked: false,
-  },
-  {
-    name: 'Creative Force',
-    detail: 'Create 5 studio projects',
-    icon: Sparkles,
-    progress: '3 / 5',
-    unlocked: false,
-  },
-  {
-    name: 'Unstoppable',
-    detail: 'Reach a 5-win streak',
-    icon: Flame,
-    progress: 'UNLOCKED',
-    unlocked: true,
-  },
-  {
-    name: 'Arena Veteran',
-    detail: 'Complete 50 battles',
-    icon: Shield,
-    progress: '18 / 50',
-    unlocked: false,
-  },
-  {
-    name: 'Rising Champion',
-    detail: 'Earn 1,000 experience points',
-    icon: Crown,
-    progress: '640 / 1,000 XP',
-    unlocked: false,
-  },
-]
-
-const battles = [
-  { opponent: 'GPT vs Claude', category: 'Reasoning challenge', result: 'VICTORY', date: 'Today', score: '+35 XP', won: true },
-  { opponent: 'Gemini vs GPT', category: 'Creative writing', result: 'VICTORY', date: 'Yesterday', score: '+35 XP', won: true },
-  { opponent: 'Claude vs Gemini', category: 'Code challenge', result: 'DEFEAT', date: 'Dec 01', score: '+10 XP', won: false },
-  { opponent: 'GPT vs DeepSeek', category: 'Logic challenge', result: 'VICTORY', date: 'Nov 30', score: '+35 XP', won: true },
-]
 
 const creations = [
   { title: 'The Future of Human Creativity', type: 'WRITING', date: 'Dec 02', description: 'A creative exploration of human imagination in an AI-powered world.' },
@@ -84,6 +26,95 @@ function PlayerProfilePage() {
   const [displayName, setDisplayName] = useState('Arena Explorer')
   const [draftName, setDraftName] = useState('Arena Explorer')
   const [editing, setEditing] = useState(false)
+  const [history, setHistory] = useState<BattleRecord[]>(getBattleHistory)
+  const [expandedId, setExpandedId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const refreshHistory = () => setHistory(getBattleHistory())
+    window.addEventListener('storage', refreshHistory)
+    window.addEventListener('promptarena:battle-history-updated', refreshHistory)
+
+    return () => {
+      window.removeEventListener('storage', refreshHistory)
+      window.removeEventListener('promptarena:battle-history-updated', refreshHistory)
+    }
+  }, [])
+
+  const formatDate = (value: string) => {
+    const date = new Date(value)
+    if (Number.isNaN(date.getTime())) return 'Unknown date'
+
+    return new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(date)
+  }
+
+  const renderGeneration = (record: BattleRecord) => {
+    const failed = record.outcome === 'failed'
+
+    return (
+      <article className="profile-battle-entry" key={record.id}>
+        <button
+          type="button"
+          className="profile-battle-row profile-generation-button"
+          onClick={() => setExpandedId(expandedId === record.id ? null : record.id)}
+          aria-expanded={expandedId === record.id}
+        >
+          <div className={`profile-battle-result ${failed ? 'lost' : 'won'}`}>
+            <Sparkles size={16} />
+          </div>
+          <div className="profile-battle-info">
+            <strong>{record.prompt}</strong>
+            <span>{record.model} · {record.provider}</span>
+          </div>
+          <span className={`profile-result-label ${failed ? 'lost' : 'won'}`}>
+            {failed ? 'FAILED' : 'SAVED'}
+          </span>
+          <span className="profile-battle-date">{formatDate(record.createdAt)}</span>
+          <ChevronRight
+            size={15}
+            className={expandedId === record.id ? 'profile-generation-chevron expanded' : 'profile-generation-chevron'}
+          />
+        </button>
+
+        {expandedId === record.id && (
+          <div className="profile-generation-detail">
+            <span className="profile-overline">YOUR PROMPT</span>
+            <p>{record.prompt}</p>
+
+            {record.error && (
+              <>
+                <span className="profile-overline">ERROR DETAILS</span>
+                <p className="profile-generation-error">{record.error}</p>
+              </>
+            )}
+
+            <span className="profile-overline">AI RESPONSE</span>
+            <p className="profile-generation-response">
+              {record.response.trim() || 'No response text was returned.'}
+            </p>
+
+            {(record.latencyMs !== undefined ||
+              record.timeToFirstTokenMs !== undefined ||
+              record.battleDurationMs !== undefined) && (
+              <div className="profile-generation-metrics">
+                {record.latencyMs !== undefined && (
+                  <span>Response: {(record.latencyMs / 1000).toFixed(2)}s</span>
+                )}
+                {record.timeToFirstTokenMs !== undefined && (
+                  <span>TTFT: {(record.timeToFirstTokenMs / 1000).toFixed(2)}s</span>
+                )}
+                {record.battleDurationMs !== undefined && (
+                  <span>Battle: {(record.battleDurationMs / 1000).toFixed(2)}s</span>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </article>
+    )
+  }
 
   const saveName = () => {
     const cleaned = draftName.trim()
@@ -123,8 +154,8 @@ function PlayerProfilePage() {
 
           <div className="profile-identity">
             <div className="profile-rank-label">
-              <Crown size={13} />
-              ROOKIE TIER
+              <Shield size={13} />
+              LOCAL PROFILE
             </div>
             <div className="profile-name-row">
               {editing ? (
@@ -164,59 +195,56 @@ function PlayerProfilePage() {
                 </>
               )}
             </div>
-            <p className="profile-handle">@arena-player · Member since December 2026</p>
+            <p className="profile-handle">Personal workspace · This browser</p>
             <div className="profile-badges">
-              <span><Star size={12} /> Early Explorer</span>
-              <span><Flame size={12} /> Active Player</span>
+              <span><Shield size={12} /> Local profile</span>
+              <span><Sparkles size={12} /> Gemini enabled</span>
             </div>
           </div>
 
           <div className="profile-level">
             <div className="profile-level-top">
-              <span>PLAYER LEVEL</span>
-              <strong>04</strong>
-            </div>
-            <div className="profile-level-track">
-              <span />
+              <span>PROFILE STATUS</span>
+              <strong>LOCAL</strong>
             </div>
             <div className="profile-level-bottom">
-              <span>640 XP</span>
-              <span>1,000 XP</span>
+              <span>Storage</span>
+              <span>Browser only</span>
             </div>
-            <div className="profile-level-next">360 XP to level 5</div>
+            <div className="profile-level-next">Your saved generations stay on this device.</div>
           </div>
         </div>
         <div className="profile-hero-footer">
-          <span><Shield size={13} /> YOUR ARENA ID</span>
-          <strong>PA-000184</strong>
-          <span className="profile-hero-footer-note">A new challenger enters the arena.</span>
+          <span><Shield size={13} /> PROFILE STORAGE</span>
+          <strong>LOCAL ONLY</strong>
+          <span className="profile-hero-footer-note">Your AI workspace, on this device.</span>
         </div>
       </section>
 
       <section className="profile-stats" aria-label="Player statistics">
         <article className="profile-stat-card">
           <div className="profile-stat-icon violet"><Swords size={18} /></div>
-          <span className="profile-stat-label">BATTLES PLAYED</span>
-          <strong>18</strong>
-          <span className="profile-stat-foot">Across 4 categories</span>
+          <span className="profile-stat-label">GENERATIONS RUN</span>
+          <strong>{history.length.toString().padStart(2, '0')}</strong>
+          <span className="profile-stat-foot">Saved AI responses</span>
         </article>
         <article className="profile-stat-card">
-          <div className="profile-stat-icon cyan"><Trophy size={18} /></div>
-          <span className="profile-stat-label">BATTLES WON</span>
-          <strong>12</strong>
-          <span className="profile-stat-foot"><TrendingUp size={12} /> 66.7% win rate</span>
+          <div className="profile-stat-icon cyan"><Sparkles size={18} /></div>
+          <span className="profile-stat-label">AI PROVIDER</span>
+          <strong>01</strong>
+          <span className="profile-stat-foot">Gemini connected</span>
         </article>
         <article className="profile-stat-card">
-          <div className="profile-stat-icon magenta"><Sparkles size={18} /></div>
-          <span className="profile-stat-label">CREATIONS</span>
-          <strong>03</strong>
-          <span className="profile-stat-foot">Made in Creator Studio</span>
+          <div className="profile-stat-icon magenta"><Bookmark size={18} /></div>
+          <span className="profile-stat-label">STUDIO MODES</span>
+          <strong>05</strong>
+          <span className="profile-stat-foot">Available creation workflows</span>
         </article>
         <article className="profile-stat-card">
-          <div className="profile-stat-icon amber"><Award size={18} /></div>
-          <span className="profile-stat-label">ACHIEVEMENTS</span>
-          <strong>02<span className="profile-stat-total"> / 06</span></strong>
-          <span className="profile-stat-foot">Keep pushing forward</span>
+          <div className="profile-stat-icon amber"><Clock3 size={18} /></div>
+          <span className="profile-stat-label">HISTORY STORAGE</span>
+          <strong>LOCAL</strong>
+          <span className="profile-stat-foot">This browser only</span>
         </article>
       </section>
 
@@ -239,54 +267,33 @@ function PlayerProfilePage() {
 
       {activeTab === 'Overview' && (
         <div className="profile-overview">
-          <section className="profile-section">
-            <div className="profile-section-heading">
-              <div>
-                <span className="profile-overline">YOUR PROGRESSION</span>
-                <h3>Achievements</h3>
-              </div>
-              <span className="profile-section-count">02 / 06 UNLOCKED</span>
-            </div>
-            <div className="profile-achievement-grid">
-              {achievements.map(({ name, detail, icon: Icon, progress, unlocked }) => (
-                <article className={`profile-achievement ${unlocked ? 'unlocked' : ''}`} key={name}>
-                  <div className="profile-achievement-icon"><Icon size={19} /></div>
-                  <div className="profile-achievement-info">
-                    <strong>{name}</strong>
-                    <span>{detail}</span>
-                    <small className={unlocked ? 'is-unlocked' : ''}>{progress}</small>
-                  </div>
-                  {unlocked && <Check className="profile-achievement-check" size={15} />}
-                </article>
-              ))}
-            </div>
-          </section>
-
           <section className="profile-section profile-activity-section">
             <div className="profile-section-heading">
               <div>
-                <span className="profile-overline">LATEST MATCHES</span>
-                <h3>Recent battles</h3>
+                <span className="profile-overline">YOUR AI ACTIVITY</span>
+                <h3>Recent generations</h3>
               </div>
-              <button type="button" className="profile-text-link" onClick={() => setActiveTab('Battle history')}>
+              <button
+                type="button"
+                className="profile-text-link"
+                onClick={() => setActiveTab('Battle history')}
+              >
                 View all <ChevronRight size={14} />
               </button>
             </div>
             <div className="profile-battle-list">
-              {battles.slice(0, 3).map((battle) => (
-                <article className="profile-battle-row" key={`${battle.opponent}-${battle.date}`}>
-                  <div className={`profile-battle-result ${battle.won ? 'won' : 'lost'}`}>
-                    {battle.won ? <Trophy size={16} /> : <Swords size={16} />}
-                  </div>
-                  <div className="profile-battle-info">
-                    <strong>{battle.opponent}</strong>
-                    <span>{battle.category}</span>
-                  </div>
-                  <span className={`profile-result-label ${battle.won ? 'won' : 'lost'}`}>{battle.result}</span>
-                  <span className="profile-battle-date">{battle.date}</span>
-                  <span className="profile-battle-xp">{battle.score}</span>
-                </article>
-              ))}
+              {history.length > 0 ? (
+                history.slice(0, 3).map(renderGeneration)
+              ) : (
+                <div className="profile-history-empty">
+                  <Sparkles size={22} />
+                  <strong>Your arena journey starts here.</strong>
+                  <span>Run your first AI generation to see it appear here.</span>
+                  <button type="button" onClick={() => window.location.assign('/arena')}>
+                    Enter the Arena <ChevronRight size={14} />
+                  </button>
+                </div>
+              )}
             </div>
           </section>
         </div>
@@ -296,26 +303,26 @@ function PlayerProfilePage() {
         <section className="profile-section profile-tab-panel">
           <div className="profile-section-heading">
             <div>
-              <span className="profile-overline">YOUR MATCH RECORD</span>
-              <h3>Battle history</h3>
+              <span className="profile-overline">YOUR AI ACTIVITY</span>
+              <h3>Generation history</h3>
             </div>
-            <span className="profile-section-count">4 RECENT MATCHES</span>
+            <span className="profile-section-count">
+              {history.length} {history.length === 1 ? 'GENERATION' : 'GENERATIONS'}
+            </span>
           </div>
           <div className="profile-battle-list">
-            {battles.map((battle) => (
-              <article className="profile-battle-row" key={`${battle.opponent}-${battle.date}`}>
-                <div className={`profile-battle-result ${battle.won ? 'won' : 'lost'}`}>
-                  {battle.won ? <Trophy size={16} /> : <Swords size={16} />}
-                </div>
-                <div className="profile-battle-info">
-                  <strong>{battle.opponent}</strong>
-                  <span>{battle.category}</span>
-                </div>
-                <span className={`profile-result-label ${battle.won ? 'won' : 'lost'}`}>{battle.result}</span>
-                <span className="profile-battle-date">{battle.date}</span>
-                <span className="profile-battle-xp">{battle.score}</span>
-              </article>
-            ))}
+            {history.length > 0 ? (
+              history.map(renderGeneration)
+            ) : (
+              <div className="profile-history-empty">
+                <Sparkles size={22} />
+                <strong>No generations saved yet.</strong>
+                <span>Your successful Gemini responses will be stored here automatically.</span>
+                <button type="button" onClick={() => window.location.assign('/arena')}>
+                  Enter the Arena <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -350,7 +357,7 @@ function PlayerProfilePage() {
 
       <div className="profile-footnote">
         <Shield size={13} />
-        <span>Profile statistics and activity shown here are illustrative demo data stored locally in this experience.</span>
+        <span>Your generation history is saved locally in this browser. It is not synced across devices.</span>
       </div>
     </div>
   )
